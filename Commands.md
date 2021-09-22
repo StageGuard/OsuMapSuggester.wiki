@@ -72,11 +72,28 @@
   * `old` 计算自 2021 年 8 曰 1 日更新算法后 PP 的变化。
 * `range` 查询范围，左右值用 减号(`-`) 或 箭头(`→`) 连接，如 `1-25` ， `90→100` ，左值必须小于右值且右值必须小于 100。
 
+查询结果 `.bpa`：
+* 与官网查看个人 BP 完全相同。
+
+查询结果 `.bpa fc`:
+![Recent Play](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/bpa_fc_1_25.png)
+* 左边的数字 +X / -X 表示以 fc 计算后在你的 BP 排行的变化。
+* 右边的 xxxpp -> xxxpp 表示以 fc 计算后的 pp。
+  * 一般都是右值大于左值，如果出现了右值小于左值的情况，那属于 pp 算法的误差。
+
+查询结果 `.bpa old`:
+* 与 `.bpa fc` 查询结果类似，只不过左值是旧算法的 pp 值，右值是 pp 现算法(pp 削减后)的值。
+
 ### `.bpvs @Target [range]`
 
 将你的 Best Performance 和另一个玩家对比。
 * `@Target` 要对比的对象，必须 @at 对方，**不可用对方的 osu id 或 osu 名称代替**。
 * `range` 查询范围，左右值用 减号(`-`) 或 箭头(`→`) 连接，如 `1-25` ， `90→100` ，左值必须小于右值且右值必须小于 100。
+
+查询结果：
+![Recent Play](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/bpvs_1_25.png)
+* 左边是自己的 BP，右边是对方的 BP。
+* 按照 pp 值排序，可以很方便查看与对方的 BP 差距。
 
 ### `.skill`
 
