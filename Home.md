@@ -10,5 +10,5 @@
 
 ## 目录
 * [Commands](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands)
-* Custom Beatmap Ruleset
+* Beatmap Type Ruleset
 * Ruleset Expression
