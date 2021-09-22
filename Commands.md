@@ -19,14 +19,49 @@
 
 查询最近一次 osu!std 模式的成绩并分析谱面属性和 PP 曲线。
 
+查询结果：
+![Recent Play](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/recent_play.png)
+* 左上方为歌曲和谱面的基本信息：
+  * 歌曲名，创作者。
+  * 谱面创作者，谱面难度。
+
+* 右上方为谱面的属性：
+  * 谱面状态(ranked, qualified, ...)。
+  * 时长，bpm。
+  * 谱面加了 Mod 之后四维(ar, od, cs, hp)。
+  * Mod。
+
+* 左下方为成绩详情：
+  * great, good, meh, miss 数目
+  * 分数等级，分数，准确度，和最大连击数。
+
+* 右下方第一个图表为这个谱面的难度分布图。
+
+> 根据 https://syrin.me/pp+/ 的解释：<br><br>● **Aim (Jump)** is the jump aim difficulty portion of the map. On top of PPv2's pure spacing, angles, and a basic account of patterns are taken into account.<br><br>● **Aim (Flow)** is the flow aim difficulty portion of the map, the biggest part of which comes from stream aim. On top of spacing as in PPv2, the difficulty of various kinds of stream jumps, and sharp curves and general angles are reflected in this value. Streams with high enough spacing used to give extra speed rather than aim in PPv2 as to account for low spaced singletaps, but since the singletap/stream detection is done by other means in PP+, spacing gives aim now.<br><br>● **Precision** is simply the difficulty gain a map gets from the CS, with respect to CS1.<br><br>● Speed is similar, yet unlike PPv2. It has been split into two categories, measuring both two contrasting yet highly intertweened aspects of speed. **Speed** measures the pure speed of a map, while **Stamina** measures its stamina requirement. Although generally, the higher the bpm the higher these two values will be, a high bpm burst map will have very high speed but less stamina than a 200bpm deathstream map and viceversa.<br><br>● **Accuracy(Complexity)** has been completely overhauled compared to PPv2. Using statistical approaches, accuracies across different ODs are normalized to a single "super-OD" and scaling is done relative to that and the map's circle/object count. The map's average rhythmic complexity is calculated, accounting for doubles, quadruples/even streams, and 1/3, 1/6 rhythms, and is applied to the resulting accuracy value as a multiplier.
+
+* 第二个图表为 PP 曲线，包含 if fc 的曲线和当前成绩的曲线。
+  * 横轴为 准确度，纵轴为 PP 数。
+  * 当 准度低于 90 时 pp 点将会显示在更左边。
+
+* 最右方表示 Replay 数据，当玩家取得这个谱面的 Global 前 1,000 排名时会显示。
+  * 上方柱状图为打击时间差分布图。
+  * Average Offset 为平均时间差，例如如果平均都打快了，那么这个值就是负的。
+  * Unstable Rate 为不稳定度，与官网的定义相同。
+  * 下方圆形图为打击空间分布热度图，表示鼠标点击在圈圈的哪个位置，越亮整明点击在这个点的次数越多。
+  * Precision 表示空间点击精确度，如果全都点到圈圈正中间那就是 100%。
+
 ### `.scr bid`
 
 查询指定谱面成绩。
 * `bid` 谱面 ID。(注： Graveyard 谱面 和 Padding 谱面等无法查询。)
 
+查询结果与 `.rep` 相同。
+
 ### `.bps no`
 
 * `no` BP 序号，如 `.bps 1` 即为查询 bp1 成绩。
+
+查询结果与 `.rep` 相同。
 
 ### `.bpa [type] [range]`
 
