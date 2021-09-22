@@ -13,7 +13,7 @@
 ```
 使用表达式中的捕获组 `(.+)` 到谱面规则中按照 [**优先度(Priority)**](#优先度priority-暂未实现) 搜索匹配的规则触发词。
 
-> 触发词就是 [`.ruleset list`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-list) 中每一条规则的的 `triggers`，触发大小写敏感。
+> 触发词就是 [`.ruleset list`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-list-%E6%88%96-ruleset-all) 中每一条规则的的 `triggers`，触发大小写敏感。
 
 当匹配到规则时，将按照 [规则表达式](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression) 在数据库缓存中搜索谱面，最后从结果列表中随机选择一个发送。
 
