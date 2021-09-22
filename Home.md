@@ -1,4 +1,4 @@
-# osu!bot Help Page
+## osu!bot Help Page
 
 > Bot 的 开发，部署 等说明请看 [README.md](https://github.com/StageGuard/OsuMapSuggester/blob/main/README.md)。<br>这里将介绍 Bot 的具体用法。
 
@@ -9,6 +9,6 @@
 所有的功能都在下面的目录中。
 
 ## 目录
-* Commands
+* [Commands](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands)
 * Editing Custom Ruleset
 * Ruleset Expression
