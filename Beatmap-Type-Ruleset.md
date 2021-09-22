@@ -13,7 +13,7 @@
 ```
 使用表达式中的捕获组 `(.+)` 到谱面规则中按照 [**优先度(Priority)**](#优先度priority-暂未实现) 搜索匹配的规则触发词。
 
-> 触发词就是 `.ruleset list` 中每一条规则的的 `triggers`，触发大小写敏感。
+> 触发词就是 [`.ruleset list`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-list) 中每一条规则的的 `triggers`，触发大小写敏感。
 
 当匹配到规则时，将按照 [规则表达式](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression) 在数据库缓存中搜索谱面，最后从结果列表中随机选择一个发送。
 
@@ -32,7 +32,7 @@
 
 ## 编辑规则
 
-发送 `.ruleset add` 即可按照引导添加新的铺面类型规则。
+发送 [`.ruleset add`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-add) 即可按照引导添加新的铺面类型规则。
 
 > 在 Web 中添加尚未实现。
 
@@ -40,6 +40,6 @@ BOT 会要求你为你的谱面规则添加 **名称**，**触发词** 和 **规
 
 关于规则表达式，请看 [Beatmap Ruleset Expression](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression) 获取更多内容。
 
-发送 `.ruleset edit id` 即可编辑已有的规则，注意只能编辑自己创建的规则。
+发送 [`.ruleset edit id`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-edit-id) 即可编辑已有的规则，注意只能编辑自己创建的规则。
 
-发送 `.ruleset delete id` 即可删除已有的规则，注意只能删除自己创建的规则。
+发送 [`.ruleset delete id`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-delete-id) 即可删除已有的规则，注意只能删除自己创建的规则。
