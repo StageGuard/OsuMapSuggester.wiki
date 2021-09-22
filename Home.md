@@ -1,3 +1,5 @@
+# osu!bot Help Page
+
 > Bot 的 开发，部署 等说明请看 [README.md](https://github.com/StageGuard/OsuMapSuggester/blob/main/README.md)。<br>这里将介绍 Bot 的具体用法。
 
 >This project is still working in progess, many functions are not implemented.<br>See https://github.com/StageGuard/OsuMapSuggester/issues/1
