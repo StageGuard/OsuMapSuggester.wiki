@@ -109,8 +109,6 @@
 
 添加一个谱面类型规则用于推图。
 
-![Ruleset list](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/ruleset_list.png)
-
 查看 [Beatmap Type Ruleset](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Type-Ruleset) 获得更多细节。
 
 ### `.ruleset edit id`
@@ -121,3 +119,5 @@
 ### `.ruleset list` 或 `.ruleset list`
 
 查看所有谱面类型规则。
+
+![Ruleset list](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/ruleset_list.png)
