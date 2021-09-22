@@ -5,3 +5,88 @@
 ```javascript
 let beatmap = BeatmapPool.filter(type => 表达式);
 ```
+
+## 表达式规则
+* 表达式必须要返回一个 `Column<boolean>` 类型。
+* 可以多行表达式，但是要在最后返回 `Column<boolean>` 类型变量。
+* `Column` 变量的四则运算和逻辑判断只可以通过下方的 API 方法操作，不可用运算符和逻辑判断符。
+
+## 表达式中可用的变量
+
+| 变量名        | 类型           | 解释                |
+|---------------|----------------|-------------------|
+| bid           |  Column\<number\>   | 谱面 ID           |
+| star          | Column\<number\> | 星级              |
+| bpm           | Column\<number\> | BPM               |
+| length        |  Column\<number\>   | 长度(秒)           |
+| ar            | Column\<number\> | 缩圈速度           |
+| od            | Column\<number\> | 判定精度           |
+| cs            | Column\<number\> | 圈的大小           |
+| hp            | Column\<number\> | 生命衰减           |
+| jump          | Column\<number\> | PP+ jump 指数      |
+| flow          | Column\<number\> | PP+ flow 指数      |
+| speed         | Column\<number\> | PP+ speed 指数     |
+| stamina       | Column\<number\> | PP+ stamina 指数   |
+| precision     | Column\<number\> | PP+ precision 指数 |
+| accuracy      | Column\<number\> | PP+ accuracy 指数  |
+| recommendStar |     number     | 给这个玩家推荐的星级 |
+
+## API
+
+### Column\<T : any\>
+
+泛型 `T` 表示所有 `Column` 类型均有的方法。
+
+#### `function eq(other: Column<T> | T) : Column<boolean>`
+进行相等判断 `this == other`。
+
+#### `function notEq(other: Column<T> | T) : Column<boolean>`
+进行不相等判断相等判断 `this != other`。
+
+### Column\<boolean\>
+
+#### `function and(other: Column<boolean> | boolean) : Column<boolean>`
+进行和逻辑判断 `this && other`。
+
+#### `function or(other: Column<boolean> | boolean) : Column<boolean>`
+进行或逻辑判断 `this || other`。
+
+#### `function xor(other: Column<boolean> | boolean) : Column<boolean>`
+进行异或逻辑判断 `!this ^ !other`。
+
+### Column\<number\>
+
+#### `function plus(other: Column<number> | number) : Column<number>`
+进行加法运算 `this + other`。
+
+#### `function minus(other: Column<number> | number) : Column<number>`
+进行减法运算 `this - other`。
+
+#### `function times(other: Column<number> | number) : Column<number>`
+进行乘法运算 `this * other`。
+
+#### `function div(other: Column<number> | number) : Column<number>`
+进行除法运算 `this / other`。
+
+#### `function rem(other: Column<number> | number) : Column<number>`
+进行余数运算 `this % other`。
+
+#### `function less(other: Column<number> | number) : Column<boolean>`
+进行小于判断 `this < other`。
+
+#### `function lessEq(other: Column<number> | number) : Column<boolean>`
+进行小于等于判断 `this <= other`。
+
+#### `function greater(other: Column<number> | number) : Column<boolean>`
+进行大于判断 `this > other`。
+
+#### `function greaterEq(other: Column<number> | number) : Column<boolean>`
+进行大于等于判断 `this >= other`。
+
+### 工具函数
+
+#### `function contains(beatmap: number[]) : Column<boolean>`
+`bid.eq(number[0]).or(bid.eq(number[1])).or(bid.eq(number[2])).or(...)` 的简便写法，用于表示谱面 ID 是否包含于 `beatmap` 列表。
+
+## 例子
+
