@@ -116,7 +116,7 @@
 编辑一个谱面类型规则，只能编辑自己创建的谱面规则。
 * `id` 规则ID，通过 `.ruleset list/all` 查看。
 
-### `.ruleset list` 或 `.ruleset list`
+### `.ruleset list` 或 `.ruleset all`
 
 查看所有谱面类型规则。
 
