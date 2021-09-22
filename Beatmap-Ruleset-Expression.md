@@ -110,6 +110,6 @@ let beatmap = BeatmapPool.filter(type => 表达式);
 
 从玩家推荐星级附近中选择 `flow` 值小于 `0.1` 的谱面（偏跳）。
 
-* `bpm.greater(200.0).and(ar.lessEq(8.0))`
+* `bpm.greater(200.0).and(ar.lessEq(8.0)).and(star.greater(5.0))`
 
 寄吧图。
