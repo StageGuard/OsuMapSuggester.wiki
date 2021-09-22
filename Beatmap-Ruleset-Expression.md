@@ -90,3 +90,24 @@ let beatmap = BeatmapPool.filter(type => 表达式);
 
 ## 例子
 
+* `contains([2153932, 2657188, 1751327, 2049347, 2470722, 2226975])`
+
+只从指定的 BID 里随机选择谱面，可以用于做一个固定谱面池 Collection。
+
+* `contains([2153932, 2657188, 1751327, 2049347, 2470722, 2226975]).and(star.greater(5.0))`
+
+只从指定的 BID 里选取星级大于 5 的谱面。
+
+* `star.greaterEq(recommendStar - 0.2).and(star.lessEq(recommendStar + 0.2))`
+
+从星级在 [-0.2 + recommendStar, +0.2 + recommendStar] 随机选择谱面。
+
+简单来说就是从玩家推荐星级附近中选择。
+
+* `star.greaterEq(recommendStar - 0.2).and(star.lessEq(recommendStar + 0.2)).and(flow.less(0.1))`
+
+从玩家推荐星级附近中选择 `flow` 值小于 `0.1` 的谱面（偏跳）。
+
+* `bpm.greater(200.0).and(ar.lessEq(8.0))`
+
+寄吧图。
