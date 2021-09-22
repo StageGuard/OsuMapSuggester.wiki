@@ -11,4 +11,4 @@
 ## 目录
 * [Commands](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands)
 * [Beatmap Type Ruleset](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Type-Ruleset)
-* Ruleset Expression
+* [Beatmap Ruleset Expression](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression)
