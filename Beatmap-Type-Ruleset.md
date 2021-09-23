@@ -15,7 +15,7 @@
 
 > 触发词就是 [`.ruleset list`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-list-%E6%88%96-ruleset-all) 中每一条规则的的 `triggers`，触发大小写敏感。
 
-当匹配到规则时，将按照 [规则表达式](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression) 在数据库缓存中搜索谱面，最后从结果列表中随机选择一个发送。
+当匹配到规则时，将按照[规则表达式](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression)在数据库缓存中搜索谱面，最后从结果列表中随机选择一个发送。
 
 ## 优先度(Priority)
 
@@ -56,7 +56,7 @@ BOT将回复：
 BOT 将回复：
 > 为你的规则设置名称，用于显示在推图结果中。<br>输入 "退出" 来终止添加规则过程。<br>当前名称：<空>
 
-BOT 会监听下一条消息，作为你的规则名称(即 `.ruleset list` 中的 `name` 项)。
+BOT 会监听下一条消息，作为你的规则名称(即 [`.ruleset list`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-list-%E6%88%96-ruleset-all) 中的 `name` 项)。
 
 在此期间请勿发送其他消息，如回复别人或者发表情等，这样将会导致错误的名称被设置。
 
