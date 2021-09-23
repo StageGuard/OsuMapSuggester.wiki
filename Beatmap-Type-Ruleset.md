@@ -7,7 +7,7 @@
 * 附带 osu!direct 链接可以一键导入到 osu! (需要 osu!supporter)
 
 ## 触发推图功能
-当发送满足以下表达式的消息时，将会执行推图过程：
+当发送满足以下正则表达式的消息时，将会执行推图过程：
 ```regex
 [来|搞]一?[张|点](.+)(?:[谱|铺]面?|图)
 ```
@@ -32,13 +32,63 @@
 
 ## 编辑规则
 
-发送 [`.ruleset add`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-add) 即可按照引导添加新的铺面类型规则。
+### 添加流程
 
-> 在 Web 中添加尚未实现。
+发送 [`.ruleset add`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-add) 即可按照引导添加新的铺面类型规则。
 
 BOT 会要求你为你的谱面规则添加 **名称**，**触发词** 和 **规则表达式**。
 
-关于规则表达式，请看 [Beatmap Ruleset Expression](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression) 获取更多内容。
+发送
+> .ruleset add
+
+BOT将回复：
+> 添加新的谱面类型规则。<br>请确保熟悉了谱面类型规则表达式后再进行添加。<br>查看 https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Type-Ruleset 获取更多信息。
+> 请选择操作方式：
+>  1. 在 QQ 聊天中交互。
+>  2. 在 Web 中编辑。
+> 发送序号以决定。
+
+**在这里你必须确认你已熟悉了[规则表达式]((https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression))的写法。**
+
+发送 1 即可进入编辑交互对话。
+> 暂不支持 Web 编辑
+
+BOT 将回复：
+> 为你的规则设置名称，用于显示在推图结果中。<br>输入 "退出" 来终止添加规则过程。<br>当前名称：<空>
+
+BOT 会监听下一条消息，作为你的规则名称(即 `.ruleset list` 中的 `name` 项)。
+
+在此期间请勿发送其他消息，如回复别人或者发表情等，这样将会导致错误的名称被设置。
+
+建议设置有标识度的名称，让使用者可以马上得知谱面类型，例如 `保安的四星图推荐`, `ONC S3 赛图` 等。
+
+设置完成名称后，BOT 将继续回复：
+
+>为你的规则设置触发词，一行一个，允许正则表达式，不允许空格。<br>输入 "退出" 来终止添加规则过程。<br>当前的触发词有：<空>
+
+在这里设置触发表达式，将用于触发你的规则。
+
+例如设置为： `寄吧`，那么最终消息满足 `[来|搞]一?[张|点](寄吧)(?:[谱|铺]面?|图)` 时将会触发。
+
+例如 `来点寄吧图`， `搞一张寄吧图` 等。
+
+设置完成触发词后，BOT 将继续回复：
+
+> 为你的规则设置 JavaScript 匹配表达式。<br>输入 "退出" 来终止添加规则过程。<br>当前规则表达式：无
+
+设置为你写好的规则表达式即可。
+
+最后 BOT 会发送确认信息：
+
+>设置初步完成。<br>* 规则名称：保安四星图推荐<br>* 触发词：四星推荐<br>* 规则表达式：stars.greaterEq(8.0)<br>若需要修改：<br>* 修改名称请发送 1，修改触发词 2，修改规则表达式请发送 3。<br>* 输入其他文字将同时重新修改所有三项。<br>全部设置已完成，请输入 完成。
+
+如果确认无误，发送 完成 即可完成添加。
+
+如果有任何问题，可以分别发送 `1`，`2` 或 `3` 分别修改 **名称**，**触发词** 和 **规则表达式**。
+
+或者发送其他字符来全部重新修改。
+
+### 其他流程流程
 
 发送 [`.ruleset edit id`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-edit-id) 即可编辑已有的规则，注意只能编辑自己创建的规则。
 
