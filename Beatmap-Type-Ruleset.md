@@ -14,7 +14,7 @@
 * `ID`: 由 BOT 分配的 id，一般表示添加顺序。
 * `name`: 规则名称，一个规则总得有一个名字吧！
 * `triggers`: 规则触发词，用于触发这个规则，可以设置多个触发词。
-* `condition`: 规则表达式，一串 JavaScript 表达式，当触发了这个规则时就会根据这个表达式来筛选谱面。
+* `condition`: [规则表达式](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression)，一串 JavaScript 表达式，当触发了这个规则时就会根据这个表达式来筛选谱面。
 * `author`: 规则添加者的 QQ 号。
 * `priority`: 规则的触发优先度，详情看下方[优先度(Priority)](#优先度Priority)。
 * `enabled`: 是否启用这条规则，默认添加完成是启用的，当执行规则表达式出现错误时将禁用，直到添加者重新修改表达式。
@@ -30,9 +30,7 @@
 ```regex
 [来|搞]一?[张|点](.+)(?:[谱|铺]面?|图)
 ```
-使用表达式中的捕获组 `(.+)` 到谱面规则中按照 [**优先度(Priority)**](#优先度priority-暂未实现) 搜索匹配的规则触发词。
-
-> 触发词就是 [`.ruleset list`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-list-%E6%88%96-ruleset-all) 中每一条规则的的 `triggers`，触发大小写敏感。
+使用表达式中的捕获组 `(.+)` 到谱面规则中按照 [**优先度(Priority)**](#优先度priority-暂未实现) 搜索匹配的规则触发词(即 [Ruleset](#%E8%B0%B1%E9%9D%A2%E7%B1%BB%E5%9E%8B%E8%A7%84%E5%88%99ruleset) 中的 `triggers`)。
 
 当匹配到规则时，将按照[规则表达式](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression)在数据库缓存中搜索谱面，最后从结果列表中随机选择一个发送。
 
@@ -67,7 +65,7 @@ BOT将回复：
 >  2. 在 Web 中编辑。
 > 发送序号以决定。
 
-**在这里你必须确认你已熟悉了[规则表达式]((https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression))的写法。**
+**在这里你必须确认你已熟悉了[规则表达式](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression)的写法。**
 
 发送 1 即可进入编辑交互对话。
 > 暂不支持 Web 编辑
