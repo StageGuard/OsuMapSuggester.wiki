@@ -10,9 +10,12 @@
 let beatmap = BeatmapPool.filter(type => 表达式);
 ```
 
+
 ## 表达式规则
 * 表达式必须要返回一个 `Column<boolean>` 类型。
+
 * 可以多行表达式，但是要在最后返回 `Column<boolean>` 类型变量。
+
 * `Column` 变量的四则运算和逻辑判断只可以通过下方的 API 方法操作，不可用运算符和逻辑判断符。
 
 ## 表达式中可用的变量
@@ -43,13 +46,13 @@ let beatmap = BeatmapPool.filter(type => 表达式);
 
 例如：某个规则的触发词有: `xx推荐好`, `xx推荐(.)星(.?)` 和 `xx的优质` (**注意有顺序**)
 
-* 使用 `来点xx推荐好图` 触发这条规则时，表达式中的 `matchIndex` 为 `0`(第一个触发词)，`matchGroup` 为 空数组(因为 `xx推荐好` 触发词不包含任何捕获组)。
+* 使用 `来点xx推荐好图` 触发这条规则时，表达式中的 `matchIndex` 为 `0` (第一个触发词)，`matchGroup` 为 空数组(因为 `xx推荐好` 触发词不包含任何捕获组)。
 
-* 使用 `来点xx推荐四星跳图` 触发这条规则时，表达式中的 `matchIndex` 为 `1`(第二个触发词)，`matchGroup` 为 `["四", "跳"]`。
+* 使用 `来点xx推荐四星跳图` 触发这条规则时，表达式中的 `matchIndex` 为 `1` (第二个触发词)，`matchGroup` 为 `["四", "跳"]`。
 
-* 使用 `来点xx推荐四星图` 触发这条规则时，表达式中的 `matchIndex` 为 `1`(第二个触发词)，`matchGroup` 为 `["四", ""]`。
+* 使用 `来点xx推荐四星图` 触发这条规则时，表达式中的 `matchIndex` 为 `1` (第二个触发词)，`matchGroup` 为 `["四", ""]`。
 
-* 使用 `来点xx推荐四星图` 触发这条规则时，表达式中的 `matchIndex` 为 `2`(第三个触发词)，`matchGroup` 为 空数组。
+* 使用 `来点xx的优质图` 触发这条规则时，表达式中的 `matchIndex` 为 `2` (第三个触发词)，`matchGroup` 为 空数组。
 
 ## `Column` 类方法 和 其他工具函数
 
@@ -57,56 +60,71 @@ let beatmap = BeatmapPool.filter(type => 表达式);
 
 泛型 `T` 表示所有 `Column` 类型均有的方法。
 
-#### `function eq(other: Column<T> | T) : Column<boolean>`
+* `function eq(other: Column<T> | T) : Column<boolean>`
+
 进行相等判断 `this == other`。
 
-#### `function notEq(other: Column<T> | T) : Column<boolean>`
+* `function notEq(other: Column<T> | T) : Column<boolean>`
+
 进行不相等判断相等判断 `this != other`。
 
 ### Column\<boolean\>
 
-#### `function and(other: Column<boolean> | boolean) : Column<boolean>`
+* `function and(other: Column<boolean> | boolean) : Column<boolean>`
+
 进行和逻辑判断 `this && other`。
 
-#### `function or(other: Column<boolean> | boolean) : Column<boolean>`
+* `function or(other: Column<boolean> | boolean) : Column<boolean>`
+
 进行或逻辑判断 `this || other`。
 
-#### `function xor(other: Column<boolean> | boolean) : Column<boolean>`
+* `function xor(other: Column<boolean> | boolean) : Column<boolean>`
+
 进行异或逻辑判断 `!this ^ !other`。
 
 ### Column\<number\>
 
-#### `function plus(other: Column<number> | number) : Column<number>`
+* `function plus(other: Column<number> | number) : Column<number>`
+
 进行加法运算 `this + other`。
 
-#### `function minus(other: Column<number> | number) : Column<number>`
+* `function minus(other: Column<number> | number) : Column<number>`
+
 进行减法运算 `this - other`。
 
-#### `function times(other: Column<number> | number) : Column<number>`
+* `function times(other: Column<number> | number) : Column<number>`
+
 进行乘法运算 `this * other`。
 
-#### `function div(other: Column<number> | number) : Column<number>`
+* `function div(other: Column<number> | number) : Column<number>`
+
 进行除法运算 `this / other`。
 
-#### `function rem(other: Column<number> | number) : Column<number>`
+* `function rem(other: Column<number> | number) : Column<number>`
+
 进行余数运算 `this % other`。
 
-#### `function less(other: Column<number> | number) : Column<boolean>`
+* `function less(other: Column<number> | number) : Column<boolean>`
+
 进行小于判断 `this < other`。
 
-#### `function lessEq(other: Column<number> | number) : Column<boolean>`
+* `function lessEq(other: Column<number> | number) : Column<boolean>`
+
 进行小于等于判断 `this <= other`。
 
-#### `function greater(other: Column<number> | number) : Column<boolean>`
+* `function greater(other: Column<number> | number) : Column<boolean>`
+
 进行大于判断 `this > other`。
 
-#### `function greaterEq(other: Column<number> | number) : Column<boolean>`
+* `function greaterEq(other: Column<number> | number) : Column<boolean>`
+
 进行大于等于判断 `this >= other`。
 
 ### 工具函数
 
-#### `function contains(beatmap: number[]) : Column<boolean>`
-`bid.eq(number[0]).or(bid.eq(number[1])).or(bid.eq(number[2])).or(...)` 的简便写法，用于表示谱面 ID 是否包含于 `beatmap` 列表。
+* `function contains(beatmap: number[]) : Column<boolean>`
+
+`bid.eq(beatmap[0]).or(bid.eq(beatmap[1])).or(bid.eq(beatmap[2])).or(...)` 的简便写法，用于表示谱面 ID 是否包含于 `beatmap` 列表。
 
 ## 例子
 
