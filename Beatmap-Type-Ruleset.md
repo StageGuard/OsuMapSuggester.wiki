@@ -105,7 +105,7 @@ BOT 会监听下一条消息，作为你的规则名称(即 [Ruleset](#%E8%B0%B1
 
 或者发送其他字符来全部重新修改。
 
-### 其他流程流程
+### 其他流程
 
 发送 [`.ruleset edit id`](https://github.com/StageGuard/OsuMapSuggester/wiki/Commands#ruleset-edit-id) 即可编辑已有的规则，注意只能编辑自己创建的规则。
 
