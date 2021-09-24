@@ -1,3 +1,5 @@
+## 总览
+
 规则表达式是一串 `JavaScript` 表达式，通过 `eval(表达式)` 执行的结果来筛选符合条件的谱面。
 
 > 可能需要你掌握基础的 JavaScript 语法之后才能看懂。
@@ -17,23 +19,39 @@ let beatmap = BeatmapPool.filter(type => 表达式);
 
 | 变量名        | 类型           | 解释                |
 |---------------|----------------|-------------------|
-| bid           |  Column\<number\>   | 谱面 ID           |
-| star          | Column\<number\> | 星级              |
-| bpm           | Column\<number\> | BPM               |
-| length        |  Column\<number\>   | 长度(秒)           |
-| ar            | Column\<number\> | 缩圈速度           |
-| od            | Column\<number\> | 判定精度           |
-| cs            | Column\<number\> | 圈的大小           |
-| hp            | Column\<number\> | 生命衰减           |
-| jump          | Column\<number\> | PP+ jump 指数      |
-| flow          | Column\<number\> | PP+ flow 指数      |
-| speed         | Column\<number\> | PP+ speed 指数     |
-| stamina       | Column\<number\> | PP+ stamina 指数   |
-| precision     | Column\<number\> | PP+ precision 指数 |
-| accuracy      | Column\<number\> | PP+ accuracy 指数  |
-| recommendStar |     number     | 给这个玩家推荐的星级 |
+| `bid`         |  Column\<number\>   | 谱面 ID           |
+| `star`        | Column\<number\> | 星级              |
+| `bpm`         | Column\<number\> | BPM               |
+| `length`      |  Column\<number\>   | 长度(秒)           |
+| `ar`          | Column\<number\> | 缩圈速度           |
+| `od`          | Column\<number\> | 判定精度           |
+| `cs`          | Column\<number\> | 圈的大小           |
+| `hp`          | Column\<number\> | 生命衰减           |
+| `jump`        | Column\<number\> | PP+ jump 指数      |
+| `flow`        | Column\<number\> | PP+ flow 指数      |
+| `speed`       | Column\<number\> | PP+ speed 指数     |
+| `stamina`     | Column\<number\> | PP+ stamina 指数   |
+| `precision`   | Column\<number\> | PP+ precision 指数 |
+| `accuracy`    | Column\<number\> | PP+ accuracy 指数  |
+|`recommendStar`|     number     | 给这个玩家推荐的星级  |
+| `matchIndex`  |     number     | 匹配的触发词序号      |
+| `matchGroup`  |    string[]    | 匹配的触发词匹配捕获组|
 
-## API
+## `matchIndex` 和 `matchGroup`
+
+触发词中允许正则表达式匹配，如果想使用正则表达式捕获组捕获匹配后的具体内容，可以借助 `matchIndex` 和 `matchGroup` 变量。
+
+例如：某个规则的触发词有: `xx推荐好`, `xx推荐(.)星(.?)` 和 `xx的优质` (**注意有顺序**)
+
+* 使用 `来点xx推荐好图` 触发这条规则时，表达式中的 `matchIndex` 为 `0`(第一个触发词)，`matchGroup` 为 空数组(因为 `xx推荐好` 触发词不包含任何捕获组)。
+
+* 使用 `来点xx推荐四星跳图` 触发这条规则时，表达式中的 `matchIndex` 为 `1`(第二个触发词)，`matchGroup` 为 `["四", "跳"]`。
+
+* 使用 `来点xx推荐四星图` 触发这条规则时，表达式中的 `matchIndex` 为 `1`(第二个触发词)，`matchGroup` 为 `["四", ""]`。
+
+* 使用 `来点xx推荐四星图` 触发这条规则时，表达式中的 `matchIndex` 为 `2`(第三个触发词)，`matchGroup` 为 空数组。
+
+## `Column` 类方法 和 其他工具函数
 
 ### Column\<T : any\>
 
