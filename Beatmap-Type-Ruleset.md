@@ -59,8 +59,9 @@ BOT 会要求你为你的谱面规则添加 **名称**，**触发词** 和 **规
 > .ruleset add
 
 BOT将回复：
-> 添加新的谱面类型规则。<br>请确保熟悉了谱面类型规则表达式后再进行添加。<br>查看 https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Type-Ruleset 获取更多信息。
+> 添加新的谱面类型规则。<br>请确保熟悉了谱面类型规则表达式后再进行添加。<br>查看 https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Type-Ruleset 获取更多信息。<br>
 > 请选择操作方式：
+>
 >  1. 在 QQ 聊天中交互。
 >  2. 在 Web 中编辑。
 > 发送序号以决定。
