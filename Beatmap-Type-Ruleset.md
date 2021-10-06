@@ -69,7 +69,6 @@ BOT将回复：
 **在这里你必须确认你已熟悉了[规则表达式](https://github.com/StageGuard/OsuMapSuggester/wiki/Beatmap-Ruleset-Expression)的写法。**
 
 发送 1 即可进入编辑交互对话。
-> 暂不支持 Web 编辑
 
 BOT 将回复：
 > 为你的规则设置名称，用于显示在推图结果中。<br>输入 "退出" 来终止添加规则过程。<br>当前名称：<空>
