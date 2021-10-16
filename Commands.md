@@ -59,7 +59,7 @@
 
 查询指定谱面成绩。
 * `bid` 谱面 ID。(注： Graveyard 谱面 和 Padding 谱面等无法查询。)
-* [+mods] 查询指定 Mod 的成绩，如 `+NFDTHD`。
+* `+mods` 查询指定 Mod 的成绩，如 `+NFDTHD`。
 
 查询结果与 `.rep` 相同。
 
