@@ -17,14 +17,75 @@
 
 显示这个界面。
 
-## 查询相关
+
+
+## 个人信息相关
+
+### `.info`
+
+查询你的个人信息。
+
+查询结果：
+![Profile](image/profile.png)
+* 左侧为玩家基本信息
+  * 用户名，用户国家
+  * 全球排名，国家排名，PP
+  * Discord，Twitter，Website 联系方式。
+
+* 右上方为详细游玩信息
+  * 排名曲线，成绩个数
+  * 总分，游玩次数，总打击数，平均打击数，游玩时间，准确度，最大连击
+
+* 右下方的左侧为 PP 细分
+  * 详情看下方 pp+ 解释
+
+* 右下方的右侧为最好成绩信息
+  * BP 1 和 BP 100 信息
+  * BP 100 和 BP 1 的 PP 差
+  * 最大相邻 PP 差
+  * 平均 PP
+  * BP 中前三多的 mod
+
+### `.info help`
+
+跳转到[此处](#个人信息相关)。
+
+### `.info set arg=value,[arg=value[, ...]]`
+设置个人信息面板参数。
+
+可用参数：
+* **t** - Blur Type，模糊类型，共三种类型(0/1/2)，具体请参考下图，默认 0。
+* **br** - Blur Radius，模糊范围，数值越大模糊度越大，必须为正数，默认 16.0。
+* **ba** - Background Alpha，背景不透明度，范围 0-1，数值越大则越接近纯黑色，默认 0.3。
+* **ca** - Card Background Alpha，卡片不透明度，范围 0-1，会与背景不透明度叠加，默认 0.3。
+
+![Blur Type Example](image/blur_type_example.png)
+
+使用例：
+* `.info set br=21.5,ba=0,ca=0`
+* `.info set ca=0.9`
+* `.info set type=1,ba=0.2`
+
+### `.info uplbg [图片]`
+
+上传自定义个人信息面板背景图。
+
+建议图片尺寸大于 1280x720，横板图片。
+
+> 桌面端直接将图片拖进聊天框；移动端请选择图片，勾选发送原图后点发送图片。
+
+### `.info rmbg`
+
+清除你的自定义背景图片，使用主页背景图片。
+
+## 成绩相关
 
 ### `.rep`
 
 查询最近一次 osu!std 模式的成绩并分析谱面属性和 PP 曲线。
 
 查询结果：
-![Recent Play](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/recent_play.png)
+![Recent Play](image/recent_play.png)
 * 左上方为歌曲和谱面的基本信息：
   * 歌曲名，创作者。
   * 谱面创作者，谱面难度。
@@ -82,7 +143,7 @@
 * 与官网查看个人 BP 完全相同。
 
 查询结果 `.bpa fc`:
-![Recent Play](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/bpa_fc_1_25.png)
+![Recent Play](image/bpa_fc_1_25.png)
 * 左边的数字 +X / -X 表示以 fc 计算后在你的 BP 排行的变化。
 * 右边的 xxxpp -> xxxpp 表示以 fc 计算后的 pp。
   * 一般都是右值大于左值，如果出现了右值小于左值的情况，那属于 pp 算法的误差。
@@ -97,7 +158,7 @@
 * `range` 查询范围，左右值用 减号(`-`) 或 箭头(`→`) 连接，如 `1-25` ， `90→100` ，左值必须小于右值且右值必须小于 100。
 
 查询结果：
-![Recent Play](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/bpvs_1_25.png)
+![Recent Play](image/bpvs_1_25.png)
 * 左边是自己的 BP，右边是对方的 BP。
 * 按照 pp 值排序，可以很方便查看与对方的 BP 差距。
 
@@ -125,7 +186,7 @@
 
 查看所有谱面类型规则。
 
-![Ruleset list](https://cdn.jsdelivr.net/gh/StageGuard/OsuMapSuggester/static/ruleset_list.png)
+![Ruleset list](image/ruleset_list.png)
 
 ### `.ruleset delete id`
 
